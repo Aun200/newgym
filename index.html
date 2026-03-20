@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Capital Health Club – Karachi's Premier Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #1a6bff;
+    --blue-dark: #0f4fd4;
+    --blue-light: #e8f0ff;
+    --navy: #0a1628;
+    --white: #ffffff;
+    --gray: #f5f7fa;
+    --text: #1c2333;
+    --muted: #6b7a99;
+    --border: #e2e8f0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; overflow-x: hidden; }
+  h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(26,107,255,.08); }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--navy); letter-spacing:-.5px; }
+  .nav-logo span { color:var(--blue); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--text); font-size:.9rem; font-weight:500; transition:color .2s; }
+  .nav-links a:hover { color:var(--blue); }
+  .nav-cta { background:var(--blue); color:#fff; padding:.55rem 1.4rem; border-radius:50px; font-size:.88rem; font-weight:600; text-decoration:none; transition:background .2s, transform .15s; }
+  .nav-cta:hover { background:var(--blue-dark); transform:translateY(-1px); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--navy); border-radius:2px; transition:.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(135deg, #f0f5ff 0%, #ffffff 60%);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content:''; position:absolute; top:-200px; right:-100px;
+    width:700px; height:700px; border-radius:50%;
+    background: radial-gradient(circle, rgba(26,107,255,.08) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-text { position:relative; z-index:2; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--blue-light); color:var(--blue);
+    padding:.35rem 1rem; border-radius:50px; font-size:.8rem; font-weight:600;
+    margin-bottom:1.5rem; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .hero-badge::before { content:'★'; font-size:.7rem; }
+  h1.hero-title {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--navy); margin-bottom: 1.2rem;
+    letter-spacing: -1.5px;
+  }
+  h1.hero-title span { color: var(--blue); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.2rem; font-weight: 300;
+  }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    padding: .8rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(26,107,255,.3);
+  }
+  .btn-primary:hover { background:var(--blue-dark); transform:translateY(-2px); box-shadow:0 12px 32px rgba(26,107,255,.4); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    padding: .8rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: .95rem; text-decoration: none;
+    border: 1.5px solid var(--border); transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+  .hero-stats { display:flex; gap:2.5rem; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border); }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--navy); }
+  .stat-label { font-size:.8rem; color:var(--muted); font-weight:500; text-transform:uppercase; letter-spacing:.08em; }
+  .hero-image {
+    position:relative; z-index:2;
+    display:flex; justify-content:center; align-items:center;
+  }
+  .hero-img-wrap {
+    width: 100%; max-width: 520px; aspect-ratio: 4/5;
+    border-radius: 32px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(26,107,255,.18), 0 0 0 1px var(--border);
+    position:relative;
+  }
+  .hero-img-wrap img { width:100%; height:100%; object-fit:cover; }
+  .hero-float-card {
+    position:absolute; bottom:-20px; left:-30px;
+    background:#fff; border-radius:18px;
+    padding:1rem 1.4rem; box-shadow:0 12px 40px rgba(0,0,0,.12);
+    display:flex; align-items:center; gap:.8rem;
+    border:1px solid var(--border);
+  }
+  .hero-float-card .icon { font-size:1.8rem; }
+  .hero-float-card strong { font-family:'Syne',sans-serif; font-size:1rem; color:var(--navy); display:block; }
+  .hero-float-card span { font-size:.8rem; color:var(--muted); }
+  .hero-float-card2 {
+    position:absolute; top:30px; right:-20px;
+    background:var(--blue); color:#fff; border-radius:18px;
+    padding:.9rem 1.2rem; box-shadow:0 12px 40px rgba(26,107,255,.35);
+    text-align:center;
+  }
+  .hero-float-card2 strong { font-family:'Syne',sans-serif; font-size:1.4rem; display:block; }
+  .hero-float-card2 span { font-size:.75rem; opacity:.85; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5%; }
+  .section-tag {
+    display:inline-block; background:var(--blue-light); color:var(--blue);
+    padding:.3rem .9rem; border-radius:50px; font-size:.78rem; font-weight:600;
+    text-transform:uppercase; letter-spacing:.08em; margin-bottom:1rem;
+  }
+  .section-title { font-size:clamp(2rem,3.5vw,3rem); font-weight:800; color:var(--navy); letter-spacing:-1px; line-height:1.1; margin-bottom:1rem; }
+  .section-sub { color:var(--muted); font-size:1rem; line-height:1.7; max-width:540px; font-weight:300; }
+  .section-header { margin-bottom:3.5rem; }
+  .section-header.center { text-align:center; }
+  .section-header.center .section-sub { margin:0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--gray); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .about-imgs { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .about-imgs img { width:100%; border-radius:20px; object-fit:cover; box-shadow:0 8px 32px rgba(0,0,0,.08); }
+  .about-imgs img:first-child { grid-column:1/-1; height:260px; }
+  .about-imgs img:last-child { height:200px; }
+  .about-imgs img:nth-child(2) { height:200px; }
+  .about-text .section-sub { max-width:100%; margin-bottom:1.5rem; }
+  .about-features { display:flex; flex-direction:column; gap:.9rem; margin-top:2rem; }
+  .about-feature { display:flex; align-items:flex-start; gap:.9rem; }
+  .about-feature-icon { width:40px; height:40px; border-radius:12px; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .about-feature-text strong { display:block; font-family:'Syne',sans-serif; font-size:.95rem; color:var(--navy); margin-bottom:.2rem; }
+  .about-feature-text span { font-size:.85rem; color:var(--muted); }
+
+  /* ── CLASSES ── */
+  #classes { background:#fff; }
+  .classes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .class-card {
+    border-radius:24px; overflow:hidden; position:relative;
+    box-shadow:0 4px 24px rgba(0,0,0,.07); border:1px solid var(--border);
+    transition:transform .3s, box-shadow .3s;
+    background:#fff;
+  }
+  .class-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(26,107,255,.15); }
+  .class-card-img { height:220px; overflow:hidden; }
+  .class-card-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+  .class-card:hover .class-card-img img { transform:scale(1.05); }
+  .class-card-body { padding:1.4rem; }
+  .class-tag { display:inline-block; background:var(--blue-light); color:var(--blue); padding:.2rem .7rem; border-radius:50px; font-size:.73rem; font-weight:600; margin-bottom:.7rem; }
+  .class-card-body h3 { font-size:1.1rem; font-weight:700; color:var(--navy); margin-bottom:.4rem; }
+  .class-card-body p { font-size:.85rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+  .class-meta { display:flex; gap:1.2rem; }
+  .class-meta span { font-size:.78rem; color:var(--muted); display:flex; align-items:center; gap:.3rem; }
+
+  /* ── SCHEDULE ── */
+  #schedule { background:var(--gray); }
+  .schedule-table { width:100%; border-collapse:collapse; border-radius:20px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  .schedule-table thead tr { background:var(--navy); color:#fff; }
+  .schedule-table th { padding:1rem 1.2rem; text-align:left; font-family:'Syne',sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.05em; }
+  .schedule-table td { padding:.9rem 1.2rem; font-size:.88rem; border-bottom:1px solid var(--border); background:#fff; }
+  .schedule-table tr:last-child td { border-bottom:none; }
+  .schedule-table tr:hover td { background:var(--blue-light); }
+  .badge { display:inline-block; padding:.2rem .7rem; border-radius:50px; font-size:.73rem; font-weight:600; }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:#e6f9f0; color:#16a34a; }
+  .badge-orange { background:#fff4e6; color:#ea6c00; }
+
+  /* ── PRICING ── */
+  #pricing { background:#fff; }
+  .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .pricing-card {
+    border-radius:28px; padding:2.5rem 2rem;
+    border:1.5px solid var(--border); position:relative;
+    transition:transform .3s, box-shadow .3s;
+    background:#fff;
+  }
+  .pricing-card:hover { transform:translateY(-4px); }
+  .pricing-card.popular {
+    background:var(--navy); color:#fff; border-color:var(--navy);
+    box-shadow:0 24px 64px rgba(10,22,40,.25);
+    transform:scale(1.04);
+  }
+  .pricing-card.popular:hover { transform:scale(1.04) translateY(-4px); }
+  .popular-badge {
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--blue); color:#fff; padding:.3rem 1.2rem; border-radius:50px;
+    font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    white-space:nowrap;
+  }
+  .plan-name { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem; }
+  .pricing-card.popular .plan-name { color:rgba(255,255,255,.6); }
+  .plan-price { display:flex; align-items:flex-end; gap:.3rem; margin-bottom:.3rem; }
+  .plan-price .amount { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; color:var(--navy); line-height:1; }
+  .pricing-card.popular .plan-price .amount { color:#fff; }
+  .plan-price .currency { font-size:1.2rem; font-weight:700; color:var(--muted); margin-bottom:.6rem; }
+  .pricing-card.popular .plan-price .currency { color:rgba(255,255,255,.6); }
+  .plan-period { font-size:.82rem; color:var(--muted); margin-bottom:1.8rem; }
+  .pricing-card.popular .plan-period { color:rgba(255,255,255,.5); }
+  .plan-features { list-style:none; display:flex; flex-direction:column; gap:.75rem; margin-bottom:2rem; }
+  .plan-features li { font-size:.88rem; color:var(--muted); display:flex; align-items:center; gap:.6rem; }
+  .pricing-card.popular .plan-features li { color:rgba(255,255,255,.75); }
+  .plan-features li::before { content:'✓'; color:var(--blue); font-weight:700; flex-shrink:0; }
+  .pricing-card.popular .plan-features li::before { color:#7eb5ff; }
+  .btn-plan {
+    display:block; text-align:center; padding:.85rem; border-radius:50px;
+    font-weight:600; font-size:.9rem; text-decoration:none; transition:.2s;
+    border:1.5px solid var(--border); color:var(--navy);
+  }
+  .btn-plan:hover { border-color:var(--blue); color:var(--blue); }
+  .btn-plan-primary {
+    background:var(--blue); color:#fff; border:none;
+    box-shadow:0 8px 24px rgba(26,107,255,.35);
+  }
+  .btn-plan-primary:hover { background:var(--blue-dark); color:#fff; }
+
+  /* ── TRAINERS ── */
+  #trainers { background:var(--gray); }
+  .trainers-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+  .trainer-card { border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 4px 24px rgba(0,0,0,.07); border:1px solid var(--border); transition:transform .3s, box-shadow .3s; }
+  .trainer-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(26,107,255,.12); }
+  .trainer-img { height:280px; overflow:hidden; }
+  .trainer-img img { width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .4s; }
+  .trainer-card:hover .trainer-img img { transform:scale(1.05); }
+  .trainer-info { padding:1.2rem; }
+  .trainer-info h3 { font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:.2rem; }
+  .trainer-specialty { font-size:.8rem; color:var(--blue); font-weight:600; margin-bottom:.5rem; }
+  .trainer-exp { font-size:.78rem; color:var(--muted); }
+
+  /* ── GALLERY ── */
+  #gallery { background:#fff; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:1rem; }
+  .gallery-item { border-radius:16px; overflow:hidden; cursor:pointer; position:relative; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+  .gallery-item:hover img { transform:scale(1.08); }
+  .gallery-item:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+  .gallery-item:nth-child(5) { grid-column:span 2; }
+  .gallery-overlay { position:absolute; inset:0; background:rgba(10,22,40,.4); opacity:0; transition:.3s; display:flex; align-items:center; justify-content:center; }
+  .gallery-item:hover .gallery-overlay { opacity:1; }
+  .gallery-overlay span { color:#fff; font-size:2rem; }
+
+  /* ── CONTACT ── */
+  #contact { background:var(--navy); color:#fff; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  #contact .section-tag { background:rgba(26,107,255,.25); color:#7eb5ff; }
+  #contact .section-title { color:#fff; }
+  #contact .section-sub { color:rgba(255,255,255,.6); }
+  .contact-info { display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem; }
+  .contact-item { display:flex; align-items:flex-start; gap:1rem; }
+  .contact-icon { width:44px; height:44px; border-radius:12px; background:rgba(26,107,255,.2); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .contact-item-text strong { display:block; font-family:'Syne',sans-serif; font-size:.9rem; color:#fff; margin-bottom:.25rem; }
+  .contact-item-text span { font-size:.85rem; color:rgba(255,255,255,.55); line-height:1.5; }
+  .contact-form { background:rgba(255,255,255,.05); border-radius:28px; padding:2.5rem; border:1px solid rgba(255,255,255,.1); }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:.82rem; font-weight:600; color:rgba(255,255,255,.6); margin-bottom:.5rem; letter-spacing:.05em; }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; padding:.85rem 1rem; border-radius:12px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+    color:#fff; font-family:'DM Sans',sans-serif; font-size:.9rem;
+    transition:border-color .2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,.3); }
+  .form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--blue); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .btn-submit { width:100%; background:var(--blue); color:#fff; padding:1rem; border:none; border-radius:50px; font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:.2s; box-shadow:0 8px 24px rgba(26,107,255,.35); }
+  .btn-submit:hover { background:var(--blue-dark); transform:translateY(-2px); }
+
+  /* ── MAP EMBED ── */
+  .map-wrap { border-radius:20px; overflow:hidden; margin-top:2rem; border:1px solid rgba(255,255,255,.1); }
+  .map-wrap iframe { display:block; width:100%; height:220px; filter:grayscale(.2); }
+
+  /* ── FOOTER ── */
+  footer { background:#060d1a; color:rgba(255,255,255,.5); padding:3rem 5%; }
+  .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+  .footer-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; color:#fff; }
+  .footer-logo span { color:var(--blue); }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { color:rgba(255,255,255,.45); text-decoration:none; font-size:.85rem; transition:color .2s; }
+  .footer-links a:hover { color:#fff; }
+  .footer-copy { font-size:.8rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { opacity:0; animation:fadeUp .7s ease forwards; }
+  .delay-1 { animation-delay:.1s; }
+  .delay-2 { animation-delay:.2s; }
+  .delay-3 { animation-delay:.3s; }
+  .delay-4 { animation-delay:.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:1024px) {
+    .trainers-grid { grid-template-columns:repeat(2,1fr); }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .gallery-item:nth-child(1) { grid-column:span 2; }
+    .gallery-item:nth-child(5) { grid-column:span 1; }
+  }
+  @media (max-width:768px) {
+    #hero { grid-template-columns:1fr; padding-top:100px; }
+    .hero-image { display:none; }
+    .about-grid, .contact-grid { grid-template-columns:1fr; gap:3rem; }
+    .classes-grid, .pricing-grid { grid-template-columns:1fr; }
+    .pricing-card.popular { transform:none; }
+    .trainers-grid { grid-template-columns:repeat(2,1fr); }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .hero-stats { gap:1.5rem; }
+    .form-row { grid-template-columns:1fr; }
+    .footer-inner { flex-direction:column; text-align:center; }
+  }
+  @media (max-width:480px) {
+    section { padding:70px 5%; }
+    .trainers-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:1fr; }
+    .gallery-item:nth-child(1) { grid-column:span 1; grid-row:span 1; }
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display:none; position:fixed; inset:0; top:72px; z-index:99;
+    background:#fff; padding:2rem 5%;
+    flex-direction:column; gap:1.5rem;
+  }
+  .mobile-nav.open { display:flex; }
+  .mobile-nav a { font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; color:var(--navy); text-decoration:none; }
+  .mobile-nav a:hover { color:var(--blue); }
+
+  /* ── SUCCESS TOAST ── */
+  .toast { position:fixed; bottom:2rem; right:2rem; background:var(--blue); color:#fff; padding:1rem 1.5rem; border-radius:14px; font-weight:600; box-shadow:0 8px 32px rgba(26,107,255,.4); transform:translateY(100px); opacity:0; transition:.4s; z-index:200; }
+  .toast.show { transform:translateY(0); opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">Capital <span>Health</span> Club</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Join Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#classes" onclick="closeMobile()">Classes</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#trainers" onclick="closeMobile()">Trainers</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge fade-up">Karachi's Premier Fitness Club</div>
+    <h1 class="hero-title fade-up delay-1">Train Hard.<br>Live <span>Strong.</span></h1>
+    <p class="hero-sub fade-up delay-2">Capital Health Club is Nazimabad's most trusted gym — offering world-class equipment, expert trainers, and a community that pushes you further every day.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#pricing" class="btn-primary">Get Membership</a>
+      <a href="#classes" class="btn-outline">Explore Classes</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Active</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div>
+        <div class="stat-num">4.6★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image fade-up delay-2">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Capital Health Club gym floor"/>
+      <div class="hero-float-card">
+        <div class="icon">🏋️</div>
+        <div>
+          <strong>Open Daily</strong>
+          <span>Morning & Evening Sessions</span>
+        </div>
+      </div>
+      <div class="hero-float-card2">
+        <strong>282+</strong>
+        <span>Photos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-imgs">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Gym interior"/>
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Weight training"/>
+      <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=80" alt="Cardio zone"/>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">More Than a Gym — It's a Lifestyle</h2>
+      <p class="section-sub">Located in the heart of Nazimabad, Capital Health Club has been Karachi's go-to fitness destination. We combine cutting-edge equipment with expert coaching to help every member reach their goals.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">⚡</div>
+          <div class="about-feature-text">
+            <strong>Premium Equipment</strong>
+            <span>State-of-the-art machines and free weights for every fitness level.</span>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">👥</div>
+          <div class="about-feature-text">
+            <strong>Expert Trainers</strong>
+            <span>Certified professionals with years of experience guiding members.</span>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">📍</div>
+          <div class="about-feature-text">
+            <strong>Central Location</strong>
+            <span>FC Area Punjab Colony Nazimabad — easy to reach from all over Karachi.</span>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🕐</div>
+          <div class="about-feature-text">
+            <strong>Flexible Hours</strong>
+            <span>Morning and evening sessions to fit your busy schedule.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes">
+  <div class="section-header center">
+    <div class="section-tag">Our Classes</div>
+    <h2 class="section-title">Find Your Perfect Workout</h2>
+    <p class="section-sub">From strength training to cardio and flexibility — we have something for every fitness goal.</p>
+  </div>
+  <div class="classes-grid">
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600&q=80" alt="Strength Training"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">Strength</div>
+        <h3>Strength Training</h3>
+        <p>Build muscle, increase power and improve your body composition with structured lifting programs.</p>
+        <div class="class-meta">
+          <span>⏱ 60 min</span>
+          <span>🔥 All levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=600&q=80" alt="Cardio Blast"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">Cardio</div>
+        <h3>Cardio Blast</h3>
+        <p>High-energy cardio sessions that torch calories and boost cardiovascular endurance.</p>
+        <div class="class-meta">
+          <span>⏱ 45 min</span>
+          <span>🔥 Beginner+</span>
+        </div>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1616803689943-5601631c7fec?w=600&q=80" alt="HIIT"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">HIIT</div>
+        <h3>HIIT Training</h3>
+        <p>Maximum results in minimum time. Interval-based training combining strength and cardio.</p>
+        <div class="class-meta">
+          <span>⏱ 30 min</span>
+          <span>🔥 Intermediate</span>
+        </div>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600&q=80" alt="Yoga"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">Flexibility</div>
+        <h3>Yoga & Stretching</h3>
+        <p>Improve flexibility, posture and mental well-being with guided yoga and mobility sessions.</p>
+        <div class="class-meta">
+          <span>⏱ 60 min</span>
+          <span>🔥 All levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80" alt="Boxing"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">Combat</div>
+        <h3>Boxing Fitness</h3>
+        <p>Learn punching technique while burning serious calories in this fun, dynamic class.</p>
+        <div class="class-meta">
+          <span>⏱ 50 min</span>
+          <span>🔥 All levels</span>
+        </div>
+      </div>
+    </div>
+    <div class="class-card">
+      <div class="class-card-img">
+        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80" alt="Personal Training"/>
+      </div>
+      <div class="class-card-body">
+        <div class="class-tag">1-on-1</div>
+        <h3>Personal Training</h3>
+        <p>Customized one-on-one sessions tailored entirely to your goals, pace and fitness level.</p>
+        <div class="class-meta">
+          <span>⏱ 60 min</span>
+          <span>🔥 Custom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-header center">
+    <div class="section-tag">Weekly Schedule</div>
+    <h2 class="section-title">Class Timetable</h2>
+    <p class="section-sub">Plan your week with our regular class schedule. Sessions run 6 days a week.</p>
+  </div>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Class</th>
+        <th>Trainer</th>
+        <th>Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Monday</td><td>7:00 AM – 8:00 AM</td><td>Strength Training</td><td>Ahmed Khan</td><td><span class="badge badge-green">All Levels</span></td></tr>
+      <tr><td>Monday</td><td>5:00 PM – 5:45 PM</td><td>Cardio Blast</td><td>Sara Naqvi</td><td><span class="badge badge-blue">Beginner</span></td></tr>
+      <tr><td>Tuesday</td><td>7:00 AM – 7:30 AM</td><td>HIIT Training</td><td>Usman Ali</td><td><span class="badge badge-orange">Intermediate</span></td></tr>
+      <tr><td>Wednesday</td><td>6:00 AM – 7:00 AM</td><td>Yoga & Stretching</td><td>Nadia Farooq</td><td><span class="badge badge-green">All Levels</span></td></tr>
+      <tr><td>Thursday</td><td>6:00 PM – 6:50 PM</td><td>Boxing Fitness</td><td>Ahmed Khan</td><td><span class="badge badge-green">All Levels</span></td></tr>
+      <tr><td>Friday</td><td>7:00 AM – 8:00 AM</td><td>Strength Training</td><td>Usman Ali</td><td><span class="badge badge-orange">Intermediate</span></td></tr>
+      <tr><td>Saturday</td><td>9:00 AM – 10:00 AM</td><td>Personal Training</td><td>Any Trainer</td><td><span class="badge badge-blue">Custom</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header center">
+    <div class="section-tag">Membership Plans</div>
+    <h2 class="section-title">Invest in Your Health</h2>
+    <p class="section-sub">Flexible plans to fit your commitment and budget. No hidden fees — just results.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">
+        <span class="currency">Rs</span>
+        <span class="amount">3,500</span>
+      </div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Access to gym floor</li>
+        <li>Cardio & weights area</li>
+        <li>Locker room access</li>
+        <li>Morning sessions only</li>
+        <li>Community events</li>
+      </ul>
+      <a href="#contact" class="btn-plan">Get Started</a>
+    </div>
+    <div class="pricing-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-price">
+        <span class="currency">Rs</span>
+        <span class="amount">6,000</span>
+      </div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Full gym access all hours</li>
+        <li>All group classes included</li>
+        <li>2× personal training/month</li>
+        <li>Nutritional guidance</li>
+        <li>Locker & shower access</li>
+        <li>Progress tracking</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-primary">Get Started</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Elite</div>
+      <div class="plan-price">
+        <span class="currency">Rs</span>
+        <span class="amount">10,000</span>
+      </div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Unlimited gym access</li>
+        <li>All classes + priority booking</li>
+        <li>8× personal training/month</li>
+        <li>Custom meal plan</li>
+        <li>Body composition analysis</li>
+        <li>Dedicated trainer</li>
+        <li>Guest passes (2/month)</li>
+      </ul>
+      <a href="#contact" class="btn-plan">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="section-header center">
+    <div class="section-tag">Our Team</div>
+    <h2 class="section-title">Meet Your Trainers</h2>
+    <p class="section-sub">Certified experts dedicated to helping you achieve your best self.</p>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-img">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Ahmed Khan"/>
+      </div>
+      <div class="trainer-info">
+        <h3>Ahmed Khan</h3>
+        <div class="trainer-specialty">Strength & Conditioning</div>
+        <div class="trainer-exp">8+ years experience</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img">
+        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80" alt="Sara Naqvi"/>
+      </div>
+      <div class="trainer-info">
+        <h3>Sara Naqvi</h3>
+        <div class="trainer-specialty">Cardio & Weight Loss</div>
+        <div class="trainer-exp">5+ years experience</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img">
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=80" alt="Usman Ali"/>
+      </div>
+      <div class="trainer-info">
+        <h3>Usman Ali</h3>
+        <div class="trainer-specialty">HIIT & CrossFit</div>
+        <div class="trainer-exp">6+ years experience</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Nadia Farooq"/>
+      </div>
+      <div class="trainer-info">
+        <h3>Nadia Farooq</h3>
+        <div class="trainer-specialty">Yoga & Flexibility</div>
+        <div class="trainer-exp">7+ years experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header center">
+    <div class="section-tag">Gallery</div>
+    <h2 class="section-title">Inside Capital Health Club</h2>
+    <p class="section-sub">A glimpse into our world-class facilities and community.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Main gym floor"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80" alt="Free weights"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80" alt="Cardio machines"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80" alt="Training session"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1638805981949-362f4d30e252?w=900&q=80" alt="Group class"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=600&q=80" alt="Boxing training"/>
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Start Your Journey Today</h2>
+      <p class="section-sub">Visit us, call us, or send a message. Our team is ready to help you find the perfect plan.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            <span>FC Area Punjab Colony Nazimabad,<br>Karachi, 76590</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <span>0311 2447707</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>Hours</strong>
+            <span>Morning: 6:00 AM – 12:00 PM<br>Evening: 3:00 PM – 10:00 PM</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⭐</div>
+          <div class="contact-item-text">
+            <strong>Google Rating</strong>
+            <span>4.6 stars · 142 reviews<br>Serving FC Area, Nazimabad & beyond</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.5!2d67.026!3d24.923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU1JzIyLjgiTiA2N8KwMDEnMzMuNiJF!5e0!3m2!1sen!2s!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Capital Health Club Location">
+        </iframe>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.4rem;color:#fff;margin-bottom:1.5rem;">Send Us a Message</h3>
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Ali" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Khan" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="0300 0000000" required/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="ali@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select>
+            <option>Basic Membership</option>
+            <option>Standard Membership</option>
+            <option>Elite Membership</option>
+            <option>Personal Training</option>
+            <option>Group Classes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your fitness goals..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Capital <span>Health</span> Club</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#classes">Classes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Capital Health Club, Karachi. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Message sent! We'll get back to you soon.</div>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobile() { mobileNav.classList.remove('open'); }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    e.target.reset();
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Intersection observer for fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.class-card, .pricing-card, .trainer-card, .gallery-item, .about-feature').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
